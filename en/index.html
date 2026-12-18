@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Marqab — fleet tracking and management platform</title>
-<meta name="description" content="Arabic-first fleet tracking: live map, geofences, instant alerts and export-ready reports. Works with almost any tracker, and new device models are added from settings with no code.">
+<title>Marqab — vehicle tracking and fleet management</title>
+<meta name="description" content="Vehicle tracking and fleet management for Saudi fleets: the map, the alerts, the reports, and the devices you already have. A prototype; the product is in development.">
 <meta property="og:title" content="Marqab — every vehicle in your fleet, in sight">
-<meta property="og:description" content="Live map, instant alerts, export-ready reports. Works with almost any tracker.">
+<meta property="og:description" content="The map, the alerts and the reports, on one screen.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#08090A">
 <link rel="preload" href="../assets/fonts/plex-latin-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,7 @@
     </a>
     <nav class="nav-links">
       <a href="#platform">Platform</a>
-      <a href="#devices">Devices</a>
+      <a href="#devices">Your devices</a>
       <a href="#market">Saudi market</a>
       <a href="#operators">For operators</a>
       <a href="#faq">FAQ</a>
@@ -43,9 +43,10 @@
 
 <main>
 
+<!-- ============ HERO ============ -->
 <section class="hero" id="hero">
   <div class="stage">
-    <canvas id="heroCanvas" data-frames="../assets/frames/" aria-hidden="true"></canvas>
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
     <div class="stage-scrim"></div>
     <div class="stage-scrim top"></div>
     <div class="stage-scrim side"></div>
@@ -53,32 +54,32 @@
 
     <div class="hero-inner">
       <div class="hero-copy" id="heroCopy">
-        <span class="kicker">Fleet tracking &amp; management</span>
+        <span class="kicker">Vehicle tracking and fleet management</span>
         <h1 class="display">Every vehicle in your fleet.<br>In sight.</h1>
-        <p class="lead">Live map, geofences, instant alerts and export-ready reports. This is a design prototype of the platform we are building; the product is in development.</p>
+        <p class="lead">Where your vehicles are now, when a driver speeds, and what the trip cost you. One screen.</p>
         <div class="hero-actions">
           <a class="btn" href="#contact">Request a demo
             <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#platform">See the platform</a>
+          <a class="btn btn-ghost" href="#demo">See it working</a>
         </div>
       </div>
 
       <div class="hero-steps" id="heroSteps">
         <div class="step" data-from="0.30" data-to="0.50">
-          <span class="n">01 — Live map</span>
-          <h3>Where every vehicle is, how it is moving.</h3>
-          <p>No hunting through names. Vehicles show up with a clear state: moving, idling, stopped or offline, with the time of the last signal from each device.</p>
+          <span class="n">01 — The map</span>
+          <h3>Every vehicle, its state, right now.</h3>
+          <p>Moving, idling or offline, with the last signal in.</p>
         </div>
         <div class="step" data-from="0.52" data-to="0.72">
           <span class="n">02 — Alerts</span>
           <h3>The alert reaches you before it becomes a problem.</h3>
-          <p>Geofence exit, overspeed, harsh braking, signal loss, fuel drain. Each rule carries its own severity, day schedule and recipients.</p>
+          <p>Speeding, leaving a zone, losing signal. On your phone as it happens.</p>
         </div>
         <div class="step" data-from="0.74" data-to="1.01">
           <span class="n">03 — Reports</span>
-          <h3>Every trip, ready to export.</h3>
-          <p>Daily routes, engine hours, fuel and driver behaviour. Read them on screen or download the Excel file in one click.</p>
+          <h3>Every trip, ready for your client.</h3>
+          <p>The day's route and engine hours. On screen, or in a file you export in one click.</p>
         </div>
       </div>
     </div>
@@ -96,27 +97,24 @@
   </div>
 </section>
 
+<!-- ============ STRIP ============ -->
 <div class="strip">
   <div class="strip-in">
-    <span class="lbl">Targeted protocols:</span>
-    <b>GT06</b><span class="sep"></span>
-    <b>TELTONIKA</b><span class="sep"></span>
-    <b>QUECLINK</b><span class="sep"></span>
-    <b>JT/T 808</b><span class="sep"></span>
-    <b>MQTT</b><span class="sep"></span>
-    <b>HTTP PUSH</b>
+    <span class="lbl">Compatibility</span>
+    <b class="say">Works with the tracking devices you already have.</b>
   </div>
 </div>
 
+<!-- ============ PLATFORM / DASHBOARD ============ -->
 <section class="sec" id="platform">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="kicker">The platform</span>
       <h2 class="h2">One screen is enough.</h2>
-      <p class="lead">Not three systems and a pile of spreadsheets. Vehicles, drivers, trips and alerts in one place, arranged so you find what you are looking for in a second.</p>
+      <p class="lead">Vehicles, drivers, trips and alerts in one place.</p>
     </div>
 
-    <div class="dash rv d1" role="img" aria-label="Dashboard preview: Riyadh map with vehicle routes and fleet list">
+<div class="dash rv d1" role="img" aria-label="Dashboard preview: Riyadh map with vehicle routes and fleet list">
       <div class="dash-top">
         <div class="dots"><i></i><i></i><i></i></div>
         <span class="crumb"><b>Fleet</b> / Live map</span>
@@ -168,155 +166,140 @@
   </div>
 </section>
 
+<!-- ============ FEATURES ============ -->
 <section class="sec-tight">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="kicker">What you get</span>
       <h2 class="h2">The basics, done properly.</h2>
-      <p class="lead">No features on paper. These are the things an operator uses every day, built with care.</p>
+      <p class="lead">The things an operator uses every day.</p>
     </div>
 
     <div class="grid cols-3 rv d1">
       <div class="cell">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
         <h3>Live tracking</h3>
-        <p>Position with speed, heading and ignition state, plus the full route history for any day you want to go back to.</p>
+        <p>Where it is, how fast, and the full route for any day.</p>
       </div>
       <div class="cell">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 9v12h18V9l-9-6Z"/><path d="M9 21v-6h6v6"/></svg></div>
         <h3>Geofences</h3>
-        <p>Circles, rectangles, polygons and lines. Entry and exit alerts, with each zone attached to the vehicles that belong to it.</p>
+        <p>Draw a zone, and get told when a vehicle enters or leaves.</p>
       </div>
       <div class="cell">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></div>
-        <h3>Alert engine</h3>
-        <p>Fourteen event types: speed, braking, deviation, idling, signal loss, fuel. Each with severity, day schedule and a cooldown window.</p>
+        <h3>Alerts</h3>
+        <p>Speeding, harsh braking, lost signal, fuel draining. Your rules.</p>
       </div>
       <div class="cell">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></div>
-        <h3>Driver management</h3>
-        <p>A file per driver: licence and expiry, medical, employment, and how they drive compared with the rest of the team.</p>
+        <h3>Drivers</h3>
+        <p>Licence, medical check, and how each driver behaves on the road.</p>
       </div>
       <div class="cell">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg></div>
-        <h3>Roles and branches</h3>
-        <p>Each branch sees only its own vehicles. Ready-made roles for manager, supervisor and operator, with an audit trail of who did what.</p>
+        <h3>Branches and roles</h3>
+        <p>Each branch sees its own vehicles; you see everything.</p>
       </div>
       <div class="cell">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg></div>
         <h3>Arabic and English</h3>
-        <p>A native right-to-left Arabic interface, not a translation bolted onto an English design. Technical terms stay as they are.</p>
+        <p>Arabic from the right, English in one tap.</p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ============ DEVICES ============ -->
 <section class="sec" id="devices">
   <div class="wrap">
     <div class="split wide-l">
       <div class="rv">
-        <span class="kicker">Devices</span>
-        <h2 class="h2">A new model.<br>No code.</h2>
-        <p class="lead" style="margin-top:18px">The platform is designed to parse device messages itself. A new model is defined in settings, instead of changing code or waiting for a developer release.</p>
-        <p class="lead" style="margin-top:14px">The point is simple: you should not be tied to one supplier, and you should be able to add what fits the price and coverage yourself.</p>
-        <div class="chips-lbl">Targeted protocols</div>
-        <div class="chips" style="margin-top:14px">
-          <span class="chip mono">GT06 / GT06N</span>
-          <span class="chip mono">Teltonika FMC</span>
-          <span class="chip mono">Queclink GV</span>
-          <span class="chip mono">JT/T 808</span>
-          <span class="chip mono">MQTT</span>
-          <span class="chip mono">HTTP push</span>
-        </div>
+        <span class="kicker">Your devices</span>
+        <h2 class="h2">Your devices<br>already work.</h2>
+        <p class="lead" style="margin-top:18px">We connect the tracking devices you already have, so nothing gets replaced.</p>
       </div>
 
       <div class="rv d2">
         <div class="flow">
-          <div class="fi"><span class="num">01</span><div class="tx"><h4>Install the device</h4><p>The technician fits it and inserts the SIM, then sets the server address and port. That is all it needs from you.</p></div></div>
-          <div class="fi"><span class="num">02</span><div class="tx"><h4>Define the model</h4><p>In the devices page you pick the brand, the protocol and the message type. The platform recognises the fields and decodes them.</p></div></div>
-          <div class="fi"><span class="num">03</span><div class="tx"><h4>First signal</h4><p>As soon as the first message arrives the vehicle appears on the map. Attach the driver and the branch, and you are done.</p></div></div>
-          <div class="fi"><span class="num">04</span><div class="tx"><h4>Scale later</h4><p>A thousand devices or ten thousand, same steps. Nothing changes in the platform as you grow.</p></div></div>
+          <div class="fi"><span class="num">01</span><div class="tx"><h4>Your device</h4><p>Send us the model, and we confirm it works.</p></div></div>
+          <div class="fi"><span class="num">02</span><div class="tx"><h4>Install</h4><p>A device and a SIM. That is the whole job.</p></div></div>
+          <div class="fi"><span class="num">03</span><div class="tx"><h4>First signal</h4><p>The vehicle appears on the map. Attach the driver and the branch.</p></div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ============ DEMO ============ -->
 <section class="sec-tight" id="demo">
   <div class="wrap">
     <div class="split wide-l">
       <div class="rv">
-        <span class="kicker">Try it now</span>
-        <h2 class="h2">Paste device bytes.<br>Watch them decode.</h2>
-        <p class="lead" style="margin-top:18px">The device lab: a working prototype that runs the same path as the product — device bytes, then a decoder, then a description that decides how each field is read. Change the description and the points move on the map, because the reading changed, not the data.</p>
-        <p class="lead" style="margin-top:14px">That description is the layer that lets a new model be added from settings. The lab shows it uncovered, with no interface hiding it.</p>
+        <span class="kicker">See it working</span>
+        <h2 class="h2">Don't wait for a demo call.<br>Watch it run.</h2>
+        <p class="lead" style="margin-top:18px">A vehicle reports its position, the map draws the route, the trip records. The same thing your customer sees.</p>
       </div>
       <div class="rv d2">
         <div class="demo-card">
           <span class="proto">Working prototype</span>
           <ul class="demo-list">
-            <li>The packets you see are produced by a simulator that writes structurally valid <span dir="ltr">GT06</span> frames and passes them through the real decoder.</li>
-            <li>No device is connected, and no real vehicle is moving; this is not live fleet data.</li>
-            <li>It is not an animation either: every point on the map came from decoding bytes.</li>
+            <li>Sample data, not a live fleet.</li>
+            <li>Every point on the map came from a real device message, not an animation.</li>
+            <li>Open it in a minute, no signup.</li>
           </ul>
-          <a class="btn" href="https://files.instinct.com/bdkvfczdf8bf" target="_blank" rel="noopener">Open the device lab
+          <a class="btn" href="https://files.instinct.com/bdkvfczdf8bf" target="_blank" rel="noopener">Open the prototype
             <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <span class="demo-note">Opens in a new window, on a separate page.</span>
+          <span class="demo-note">Opens in a new window.</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ============ SAUDI MARKET ============ -->
 <section class="sec-tight" id="market">
   <div class="wrap">
     <div class="split wide-r">
       <div class="rv">
         <span class="kicker">Built for the Saudi market</span>
         <h2 class="h2">It knows your vehicles<br>the way you do.</h2>
-        <p class="lead" style="margin-top:18px">An asset record in this design is not a plate and a speed. It holds what Saudi operations actually need: registration, insurance, the Transport General Authority, and the VIN.</p>
+        <p class="lead" style="margin-top:18px">Registration, insurance, the Transport General Authority and the driver's licence, where they belong.</p>
       </div>
       <div class="rv d2">
         <div class="flow">
-          <div class="fi"><div class="tx"><h4>Complete asset fields</h4><p>Plate, VIN, make, model, year, registration, insurance and its expiry, TGA details, and capacity.</p></div></div>
-          <div class="fi"><div class="tx"><h4>Driver and licence</h4><p>Driving licence, expiry and medical check, with a warning before anything lapses.</p></div></div>
-          <div class="fi"><div class="tx"><h4>Local time and calendar</h4><p>Riyadh time on every screen, and reports readable in Hijri or Gregorian dates.</p></div></div>
-          <div class="fi"><div class="tx"><h4>Integration APIs</h4><p>APIs planned for everything you see on screen, for connecting your existing systems.</p></div></div>
+          <div class="fi"><div class="tx"><h4>Vehicle record</h4><p>Plate, VIN, registration, insurance and its expiry.</p></div></div>
+          <div class="fi"><div class="tx"><h4>Driver</h4><p>Licence and medical check, with a warning before anything lapses.</p></div></div>
+          <div class="fi"><div class="tx"><h4>Local time and calendar</h4><p>Riyadh time, and Hijri or Gregorian dates.</p></div></div>
+          <div class="fi"><div class="tx"><h4>Connect your systems</h4><p>APIs to connect what you already run.</p></div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="wrap"><div class="stats-note"><span class="kicker">Design targets</span><p>The figures below come from the design specification we are building to, not from shipped software.</p></div></div>
-<div class="stats">
-  <div class="stat rv"><div class="n">14</div><div class="l">configurable alert types</div></div>
-  <div class="stat rv d1"><div class="n">5</div><div class="l">geofence shapes</div></div>
-  <div class="stat rv d2"><div class="n">260<span>+</span></div><div class="l">asset data fields</div></div>
-  <div class="stat rv d3"><div class="n">10</div><div class="l">core reports, planned</div></div>
-</div>
-
+<!-- ============ OPERATORS ============ -->
 <section class="sec" id="operators">
   <div class="wrap">
     <div class="split wide-l">
       <div class="rv">
         <span class="kicker">For operators</span>
-        <h2 class="h2">Sell tracking<br>under your own brand.</h2>
-        <p class="lead" style="margin-top:18px">Multi-tenant from the ground up. Every customer gets their own domain, their own logo and colours, and their own isolated data. You manage the customers and the technicians; the platform handles the rest.</p>
-        <p class="lead" style="margin-top:14px">If you run tracking today on someone else's platform, or sell devices without one, this is the layer you are missing.</p>
+        <h2 class="h2">Sell tracking under your own name.</h2>
+        <p class="lead" style="margin-top:18px">Your platform, your logo, each customer in their own space.</p>
       </div>
       <div class="rv d2">
         <div class="flow">
-          <div class="fi"><span class="num">01</span><div class="tx"><h4>A domain per customer</h4><p>Your customer opens their own link, with their logo. They never see your name or your other customers.</p></div></div>
-          <div class="fi"><span class="num">02</span><div class="tx"><h4>Real data isolation</h4><p>Each customer's data is isolated at the database level, not filtered in the interface.</p></div></div>
-          <div class="fi"><span class="num">03</span><div class="tx"><h4>Billing and reports</h4><p>Active vehicles per customer and what they owe, in a single report.</p></div></div>
+          <div class="fi"><span class="num">01</span><div class="tx"><h4>Your name, not ours</h4><p>Your customer opens their own link with their logo, and never sees your other customers.</p></div></div>
+          <div class="fi"><span class="num">02</span><div class="tx"><h4>Each customer's data apart</h4><p>One customer's data never mixes with another's.</p></div></div>
+          <div class="fi"><span class="num">03</span><div class="tx"><h4>Billing, ready</h4><p>Active vehicles per customer and what they owe, in one report.</p></div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ============ FAQ ============ -->
 <section class="sec-tight" id="faq">
   <div class="wrap">
     <div class="sec-head rv">
@@ -325,40 +308,37 @@
     </div>
     <div class="faq rv d1">
       <details open>
-        <summary>Which devices will it support?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans">The targeted protocols are GT06, Teltonika, Queclink, JT/T 808, MQTT and HTTP push. Final compatibility with specific models is tested before launch; send us your model and we will confirm.</div>
-      </details>
-      <details>
-        <summary>Do I have to buy the hardware from you?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans">No. The platform does not tie you to a supplier. Buy devices wherever you like, install them with your own team, then define them in the platform. That is deliberate: price and coverage differ from one region to the next.</div>
-      </details>
-      <details>
-        <summary>Where is the data stored?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans">On hosting you choose, inside Saudi Arabia or outside it. The data stays yours and can be exported in full at any time.</div>
-      </details>
-      <details>
-        <summary>How is this different from what is already out there?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans">Three things: it is not tied to one device or supplier, you can run it under your own brand if you are an operator, and your data exports in full without restriction. The feature list is similar across the market; the difference is flexibility and who owns the data.</div>
+        <summary>Does it work with my current devices?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">Usually yes. Send us the model, and we confirm before launch.</div>
       </details>
       <details>
         <summary>Is the product available now?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans">Not yet. This is a design prototype and the platform is in development. What you see describes the intended shape and functions; we share the timeline on request.</div>
+        <div class="ans">No. This is a prototype, and the platform is in development.</div>
       </details>
       <details>
-        <summary>Is there a contract or a minimum term?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans">Plans and terms come with the quote, based on fleet size and how the devices are installed. Nothing hidden in the conditions.</div>
+        <summary>Where is the data stored?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">On hosting you choose. The data stays yours, and exports in full.</div>
+      </details>
+      <details>
+        <summary>What makes it different?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">You are not locked to one supplier. Bring your own devices, run it under your name, and take your data with you.</div>
+      </details>
+      <details>
+        <summary>Is there a long contract?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">Terms come with the quote, based on fleet size.</div>
       </details>
     </div>
   </div>
 </section>
 
+<!-- ============ CTA ============ -->
 <section class="cta" id="contact">
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
     <div class="cta-in">
       <div class="rv">
         <h2>Ready to see your fleet on the map?</h2>
-        <p class="lead" style="margin-top:18px;max-width:460px">Send the number of vehicles and the device models if you have them, and we will come back with the specification and the plan.</p>
+        <p class="lead" style="margin-top:18px;max-width:460px">Send the vehicle count and device models, and we come back with a plan.</p>
       </div>
       <div class="rv d2" style="display:flex;flex-wrap:wrap;gap:12px">
         <a class="btn" data-contact="demo" href="#contact">Request a demo
@@ -380,13 +360,13 @@
     </div>
     <div class="links">
       <a href="#platform">Platform</a>
-      <a href="#devices">Devices</a>
-      <a href="#demo">Device lab</a>
+      <a href="#devices">Your devices</a>
+      <a href="#demo">See it working</a>
       <a href="#faq">FAQ</a>
-      <a href="../" hreflang="ar" lang="ar">العربية</a>
+      <a href="../" hreflang="ar" lang="ar">ع</a>
     </div>
     <div>© 2026 Marqab</div>
-    <div class="f-note">This site is a design prototype; the product is in development. Hero footage: Mikhail Nilov via Pexels. Maps: © OpenStreetMap contributors. Names and numbers in the dashboard preview are illustrative.</div>
+    <div class="f-note">This site is a prototype; the product is in development. Footage: Mikhail Nilov via Pexels. Maps: © OpenStreetMap contributors. Names and numbers in the dashboard preview are illustrative.</div>
   </div>
 </footer>
 

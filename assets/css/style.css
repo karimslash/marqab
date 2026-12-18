@@ -537,3 +537,13 @@ html[lang="ar"] .chips-lbl{letter-spacing:0;font-size:12px;text-transform:none}
   background:var(--accent);opacity:.75;
 }
 .demo-note{display:block;margin-top:13px;font-size:11.5px;color:#6E6B65}
+
+/* new copy: strip sentence + hero note --------------------------------- */
+.strip-in .say{
+  font-weight:500;font-size:14px;letter-spacing:0;text-transform:none;color:#C6C2BA;
+}
+html[lang="ar"] .strip-in .say{font-size:14.5px}
+.hero-note{
+  display:block;margin-top:18px;font-size:12px;color:#8E8B84;letter-spacing:.01em;
+}
+html[lang="ar"] .hero-note{letter-spacing:0;font-size:12.5px}
