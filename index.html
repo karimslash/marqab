@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مرقب — منصة تتبع وإدارة الأساطيل</title>
+<meta name="description" content="منصة تتبع أساطيل عربية: خريطة حيّة، حدود جغرافية، تنبيهات فورية وتقارير جاهزة. تعمل مع أي جهاز تتبّع تقريبًا، وتُعرَّف الأجهزة من الإعدادات دون كود.">
+<meta property="og:title" content="مرقب — كل مركبة في أسطولك، تحت نظرك">
+<meta property="og:description" content="خريطة حيّة، تنبيهات فورية، وتقارير جاهزة. تعمل مع أي جهاز تتبّع تقريبًا.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#08090A">
+<link rel="preload" href="assets/fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E2B671'/%3E%3Cpath d='M9 21V11h4.5a3.5 3.5 0 0 1 0 7H12v3z' fill='%231A1408'/%3E%3Ccircle cx='22' cy='14' r='2.4' fill='%231A1408'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#" aria-label="مرقب">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V9m0 0 8-5 8 5M4 20h16"/></svg>
+      </span>
+      <span>مرقب</span>
+      <span class="lat">MARQAB</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#platform">المنصة</a>
+      <a href="#devices">الأجهزة</a>
+      <a href="#market">السوق السعودي</a>
+      <a href="#operators">للمشغلين</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <div class="nav-end">
+      <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+      <a class="btn nav-cta" href="#contact">اطلب عرضًا</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="stage">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="stage-scrim"></div>
+    <div class="stage-scrim top"></div>
+    <div class="stage-scrim side"></div>
+    <div class="ticks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy" id="heroCopy">
+        <span class="kicker">منصة تتبع وإدارة أساطيل</span>
+        <h1 class="display">كل مركبة في أسطولك،<br>تحت نظرك.</h1>
+        <p class="lead">خريطة حيّة، حدود جغرافية، تنبيهات فورية، وتقارير جاهزة للتصدير. تعمل مع أي جهاز تتبّع تقريبًا، وتشتغل في نفس يوم التركيب.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">اطلب عرضًا توضيحيًا
+            <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#platform">شوف المنصة</a>
+        </div>
+      </div>
+
+      <div class="hero-steps" id="heroSteps">
+        <div class="step" data-from="0.30" data-to="0.50">
+          <span class="n">01 — الخريطة الحيّة</span>
+          <h3>موقع كل مركبة، وحالتها، وسرعتها.</h3>
+          <p>ما عليك تدوّر بين الأسماء. المركبات تظهر بحالة واضحة: تمشي، واقفة، متوقفة، أو منقطعة. وآخر إشارة وصلت من كل جهاز.</p>
+        </div>
+        <div class="step" data-from="0.52" data-to="0.72">
+          <span class="n">02 — التنبيهات</span>
+          <h3>التنبيه يوصلك قبل أن تصير مشكلة.</h3>
+          <p>خروج من نطاق، تجاوز سرعة، فرملة عنيفة، انقطاع إشارة، سحب وقود. لكل حدث شدة وجدول أيام ومستلمون تحدّدهم أنت.</p>
+        </div>
+        <div class="step" data-from="0.74" data-to="0.96">
+          <span class="n">03 — التقارير</span>
+          <h3>رحلة كل مركبة، جاهزة للتصدير.</h3>
+          <p>مسارات اليوم، ساعات التشغيل، الوقود، وسلوك السواق. تقارير تُقرأ على الشاشة أو تُنزّل ملف Excel بضغطة واحدة.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud" aria-hidden="true">
+      <div class="row"><span class="k">VEHICLE</span><span class="v">SAR-4821</span></div>
+      <div class="row"><span class="k">STATUS</span><span class="v"><span class="dot"></span>LIVE</span></div>
+      <div class="row"><span class="k">SPEED</span><span class="v" id="hudSpeed">0 km/h</span></div>
+      <div class="row"><span class="k">LAT</span><span class="v" id="hudLat">24.7136</span></div>
+      <div class="row"><span class="k">LON</span><span class="v" id="hudLon">46.6753</span></div>
+      <div class="bar"><i id="hudBar"></i></div>
+    </div>
+
+    <div class="scroll-hint" id="scrollHint"><span>مرّر</span><i></i></div>
+  </div>
+</section>
+
+<!-- ============ STRIP ============ -->
+<div class="strip">
+  <div class="strip-in">
+    <span class="lbl">تتحدث لغات الأجهزة:</span>
+    <b>GT06</b><span class="sep"></span>
+    <b>TELTONIKA</b><span class="sep"></span>
+    <b>QUECLINK</b><span class="sep"></span>
+    <b>JT/T 808</b><span class="sep"></span>
+    <b>MQTT</b><span class="sep"></span>
+    <b>HTTP PUSH</b>
+  </div>
+</div>
+
+<!-- ============ PLATFORM / DASHBOARD ============ -->
+<section class="sec" id="platform">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">المنصة</span>
+      <h2 class="h2">لوحة واحدة تكفي.</h2>
+      <p class="lead">لا ثلاثة أنظمة ولا ملفات إكسل متناثرة. المركبات والسواق والرحلات والتنبيهات في شاشة واحدة، بترتيب يخلّيك تلاقي اللي تدوّر عليه في ثانية.</p>
+    </div>
+
+    <div class="dash rv d1" role="img" aria-label="لقطة من لوحة التحكم: خريطة الرياض مع مسارات المركبات وقائمة الأسطول">
+      <div class="dash-top">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span class="crumb"><b>الأسطول</b> / الخريطة الحيّة</span>
+        <div class="right">
+          <span class="live-tag"><i></i> متصل</span>
+          <span>تحديث كل ١٠ ثوانٍ</span>
+        </div>
+      </div>
+
+      <div class="dash-body">
+        <div class="map">
+          <div class="map-img"></div>
+          <div class="map-grid"></div>
+          <svg class="route" viewBox="0 0 800 480" preserveAspectRatio="none" aria-hidden="true">
+            <path class="base" d="M120 430 C 190 350, 250 330, 320 300 S 430 250, 470 190 S 560 120, 640 96"/>
+            <path class="live" d="M120 430 C 190 350, 250 330, 320 300 S 430 250, 470 190 S 560 120, 640 96"/>
+          </svg>
+          <div class="geofence" style="left:72%;top:38%"></div>
+          <div class="pin" style="left:15%;top:88%"><span class="b"></span><span class="tag">SAR-4821 · 84</span></div>
+          <div class="pin g" style="left:58%;top:38%"><span class="b"></span><span class="tag">SAR-1094 · 0</span></div>
+          <div class="pin opt" style="left:79%;top:20%"><span class="b"></span><span class="tag">SAR-7730 · 62</span></div>
+          <div class="pin g opt" style="left:33%;top:62%"><span class="b"></span><span class="tag">SAR-2210 · 0</span></div>
+          <div class="map-legend">
+            <span><i style="background:#4BE3A4"></i> تمشي</span>
+            <span><i style="background:#B9A26F"></i> واقفة</span>
+            <span><i style="background:#4A4C50"></i> منقطعة</span>
+          </div>
+          <div class="map-attrib">© OpenStreetMap</div>
+        </div>
+
+        <div class="side">
+          <div class="side-h"><span class="t">المركبات</span><span class="c">١٢٤ مركبة</span></div>
+          <div class="vrow"><i class="st mv"></i><span class="nm">SAR-4821 · هايلوكس</span><span class="pl">ح-ب-ط ٤٨٢١</span><span class="sp">٨٤ كم/س</span></div>
+          <div class="vrow"><i class="st mv"></i><span class="nm">SAR-7730 · أكسنت</span><span class="pl">ح-ب-ط ٧٧٣٠</span><span class="sp">٦٢ كم/س</span></div>
+          <div class="vrow"><i class="st id"></i><span class="nm">SAR-1094 · كامري</span><span class="pl">ح-ب-ط ١٠٩٤</span><span class="sp">متوقفة</span></div>
+          <div class="vrow"><i class="st id"></i><span class="nm">SAR-2210 · دينا</span><span class="pl">ح-ب-ط ٢٢١٠</span><span class="sp">متوقفة</span></div>
+          <div class="vrow"><i class="st al"></i><span class="nm">SAR-3355 · سوناتا</span><span class="pl">ح-ب-ط ٣٣٥٥</span><span class="sp">تنبيه</span></div>
+          <div class="vrow"><i class="st of"></i><span class="nm">SAR-6017 · شاحنة</span><span class="pl">ح-ب-ط ٦٠١٧</span><span class="sp">منقطعة</span></div>
+        </div>
+      </div>
+
+      <div class="dash-foot">
+        <span>مسافة اليوم <b>١٬٢٨٤ كم</b></span>
+        <span>ساعات التشغيل <b>٣٤١ س</b></span>
+        <span>تنبيهات مفتوحة <b>٣</b></span>
+        <span>آخر تحديث <b>قبل ٨ ثوانٍ</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">ما تحصل عليه</span>
+      <h2 class="h2">الأساسيات، مضبوطة.</h2>
+      <p class="lead">لا مميزات على الورق. هذه الأشياء التي يستخدمها المشغّل كل يوم، ونُفِّذت بعناية.</p>
+    </div>
+
+    <div class="grid cols-3 rv d1">
+      <div class="cell">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+        <h3>تتبع مباشر</h3>
+        <p>موقع لحظي مع السرعة والاتجاه وحالة المحرك، وسجل مسار كامل لكل يوم ترجع له وقتما تشاء.</p>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 9v12h18V9l-9-6Z"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>حدود جغرافية</h3>
+        <p>دوائر ومستطيلات ومضلعات وخطوط. تنبيه عند الدخول والخروج، وربط كل نطاق بالمركبات التي تخصه.</p>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></div>
+        <h3>محرك التنبيهات</h3>
+        <p>أربعة عشر نوع حدث: سرعة، فرملة، انحراف، تكاسل، انقطاع إشارة، وقود. لكل واحد شدة وجدول أيام وفترة تهدئة.</p>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></div>
+        <h3>إدارة السواق</h3>
+        <p>ملف لكل سائق: الرخصة وتاريخ انتهائها، والطبي، والتوظيف، وسلوكه على الطريق مقارنة ببقية الفريق.</p>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg></div>
+        <h3>صلاحيات وفروع</h3>
+        <p>كل فرع يرى مركباته فقط. أدوار جاهزة للمدير والمشرف والمشغّل، وسجل بمن فعل ماذا ومتى.</p>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg></div>
+        <h3>عربي وإنجليزي</h3>
+        <p>واجهة عربية أصلية من اليمين إلى اليسار، لا ترجمة ملصقة فوق تصميم إنجليزي. والمصطلحات الفنية تبقى كما هي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEVICES ============ -->
+<section class="sec" id="devices">
+  <div class="wrap">
+    <div class="split wide-l">
+      <div class="rv">
+        <span class="kicker">الأجهزة</span>
+        <h2 class="h2">أي جهاز. أي موديل.<br>من غير كود.</h2>
+        <p class="lead" style="margin-top:18px">المنصة تفكّ رسائل الأجهزة بنفسها، مهما كانت العلامة أو الموديل. تُعرّف الجهاز الجديد من الإعدادات، فيبدأ يبعت بياناته فورًا. لا تحديث للنظام، ولا مطوّر، ولا انتظار.</p>
+        <p class="lead" style="margin-top:14px">هذا يعني أنك لست مربوطًا بمورّد واحد. تشتري ما يناسب السعر والتغطية، وتضيفه للمنصة بنفسك.</p>
+        <div class="chips" style="margin-top:26px">
+          <span class="chip mono">GT06 / GT06N</span>
+          <span class="chip mono">Teltonika FMC</span>
+          <span class="chip mono">Queclink GV</span>
+          <span class="chip mono">JT/T 808</span>
+          <span class="chip mono">MQTT</span>
+          <span class="chip mono">HTTP push</span>
+        </div>
+      </div>
+
+      <div class="rv d2">
+        <div class="flow">
+          <div class="fi"><span class="num">01</span><div class="tx"><h4>تركيب الجهاز</h4><p>الفني يركّب الجهاز ويضع الشريحة، ويضبط عنوان السيرفر ورقم المنفذ. هذه كل ما يحتاجه منك.</p></div></div>
+          <div class="fi"><span class="num">02</span><div class="tx"><h4>تعريف الموديل</h4><p>من صفحة الأجهزة تختار العلامة والبروتوكول ونوع الرسائل. المنصة تتعرّف على الحقول وتفكّها تلقائيًا.</p></div></div>
+          <div class="fi"><span class="num">03</span><div class="tx"><h4>أول إشارة</h4><p>بمجرد وصول أول رسالة، تظهر المركبة على الخريطة. تربطها بالسائق والفرع وتنتهي.</p></div></div>
+          <div class="fi"><span class="num">04</span><div class="tx"><h4>مقياس لاحقًا</h4><p>ألف جهاز أو عشرة آلاف، نفس الخطوات. لا شيء يتغير في المنصة عند التوسع.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAUDI MARKET ============ -->
+<section class="sec-tight" id="market">
+  <div class="wrap">
+    <div class="split wide-r">
+      <div class="rv">
+        <span class="kicker">مبني للسوق السعودي</span>
+        <h2 class="h2">يعرف مركباتك<br>كما تعرفها أنت.</h2>
+        <p class="lead" style="margin-top:18px">بيانات الأصل في المنصة ليست رقم لوحة وسرعة. فيها ما تحتاجه فعليًا في السعودية: الاستمارة، التأمين، هيئة النقل، ورقم الهيكل. جاهزة للربط مع واصل عند الحاجة.</p>
+      </div>
+      <div class="rv d2">
+        <div class="flow">
+          <div class="fi"><div class="tx"><h4>حقول الأصل الكاملة</h4><p>اللوحة، الهيكل، الطراز، السنة، الاستمارة، التأمين وتاريخ انتهائه، هيئة النقل، والسعة.</p></div></div>
+          <div class="fi"><div class="tx"><h4>السائق والرخصة</h4><p>رخصة القيادة، انتهاؤها، والفحص الطبي، مع تنبيه قبل الانتهاء.</p></div></div>
+          <div class="fi"><div class="tx"><h4>توقيت وتقويم محليان</h4><p>توقيت الرياض في كل شاشة، وتقارير تُقرأ بالتاريخ الهجري أو الميلادي.</p></div></div>
+          <div class="fi"><div class="tx"><h4>جاهزية للتكامل</h4><p>واجهات برمجية موثّقة لكل ما تراه في الشاشة، للربط مع أنظمتك الحالية.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="stat rv"><div class="n">14</div><div class="l">نوع تنبيه قابل للضبط</div></div>
+  <div class="stat rv d1"><div class="n">5</div><div class="l">أشكال للحدود الجغرافية</div></div>
+  <div class="stat rv d2"><div class="n">260<span>+</span></div><div class="l">حقلًا في بيانات الأصل</div></div>
+  <div class="stat rv d3"><div class="n">10</div><div class="l">تقارير أساسية جاهزة</div></div>
+</div>
+
+<!-- ============ OPERATORS ============ -->
+<section class="sec" id="operators">
+  <div class="wrap">
+    <div class="split wide-l">
+      <div class="rv">
+        <span class="kicker">للمشغلين</span>
+        <h2 class="h2">بِع التتبع باسمك.</h2>
+        <p class="lead" style="margin-top:18px">المنصة متعددة المستأجرين من الأساس. لكل عميل نطاقه الخاص، وشعاره وألوانه، وبياناته المعزولة. أنت تدير العملاء والفنيين، والمنصة تتولى الباقي.</p>
+        <p class="lead" style="margin-top:14px">لو كنت تشغّل تتبعًا اليوم على منصة مستأجرة، أو تبيع أجهزة بدون منصة، هذه هي الطبقة التي تنقصك.</p>
+      </div>
+      <div class="rv d2">
+        <div class="flow">
+          <div class="fi"><span class="num">01</span><div class="tx"><h4>نطاق لكل عميل</h4><p>عميلك يفتح رابطه الخاص، بشعاره. لا يرى اسمك ولا عملاءك الآخرين.</p></div></div>
+          <div class="fi"><span class="num">02</span><div class="tx"><h4>عزل كامل للبيانات</h4><p>بيانات كل عميل معزولة على مستوى قاعدة البيانات، لا مجرد فلترة في الواجهة.</p></div></div>
+          <div class="fi"><span class="num">03</span><div class="tx"><h4>فوترة وتقارير جاهزة</h4><p>عدد المركبات النشطة لكل عميل، وما يستحقه، في تقرير واحد.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec-tight" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">أسئلة</span>
+      <h2 class="h2">قبل أن تسأل.</h2>
+    </div>
+    <div class="faq rv d1">
+      <details open>
+        <summary>هل تعمل مع الأجهزة التي لديّ؟<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">غالبًا نعم. المنصة تدعم عائلات البروتوكولات الشائعة في السوق، وأي جهاز يبثّ على واحد منها يُضاف من الإعدادات. أرسل لنا موديل الجهاز وسنؤكد لك قبل الشراء.</div>
+      </details>
+      <details>
+        <summary>هل يجب أن أشتري الأجهزة منكم؟<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">لا. المنصة لا تربطك بمورّد. يمكنك شراء الأجهزة من أي جهة، وتركيبها بفريقك، ثم تعريفها في المنصة. هذا خيار مقصود، لأن السعر والتغطية يختلفان من منطقة لأخرى.</div>
+      </details>
+      <details>
+        <summary>أين تُخزَّن البيانات؟<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">على استضافة تختارها أنت: داخل السعودية أو خارجها. البيانات تبقى ملكك، ويمكن تصديرها كاملة في أي وقت.</div>
+      </details>
+      <details>
+        <summary>ما الفرق بينها وبين المنصات الموجودة؟<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">ثلاثة أشياء: لا ترتبط بجهاز أو مورّد واحد، تُشغَّل باسمك إن كنت مشغّلًا، والبيانات تُصدَّر كاملة بدون قيود. المميزات متقاربة في السوق؛ الفرق في المرونة ومن يملك البيانات.</div>
+      </details>
+      <details>
+        <summary>كم يستغرق التشغيل؟<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">المركبة الواحدة تظهر على الخريطة في دقائق من تركيب الجهاز. تشغيل أسطول كامل يعتمد على عدد الأجهزة وسرعة التركيب، وليس على المنصة.</div>
+      </details>
+      <details>
+        <summary>هل يوجد التزام أو مدة عقد؟<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">تفاصيل الباقات والمدة تُرسل مع عرض السعر، حسب حجم الأسطول وطريقة التركيب. لا شيء مخفي في الشروط.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contact">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="cta-in">
+      <div class="rv">
+        <h2>جاهز تشوف أسطولك على الخريطة؟</h2>
+        <p class="lead" style="margin-top:18px;max-width:460px">أرسل عدد المركبات ونوع الأجهزة إن كانت لديك، ونرجع لك بعرض واضح خلال يوم عمل.</p>
+      </div>
+      <div class="rv d2" style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn" href="mailto:karimabdullah337@gmail.com?subject=Marqab%20demo%20request">اطلب عرضًا توضيحيًا
+          <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="mailto:karimabdullah337@gmail.com?subject=Marqab%20question">اسأل سؤالًا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="f-in">
+    <div class="brand" style="font-size:15px">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1A1408" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V9m0 0 8-5 8 5M4 20h16"/></svg></span>
+      <span>مرقب</span><span class="lat">MARQAB</span>
+    </div>
+    <div class="links">
+      <a href="#platform">المنصة</a>
+      <a href="#devices">الأجهزة</a>
+      <a href="#faq">الأسئلة</a>
+      <a href="en/" hreflang="en" lang="en">English</a>
+    </div>
+    <div>© ٢٠٢٦ مرقب</div>
+    <div class="f-note">صور الواجهة: Mikhail Nilov عبر Pexels. الخرائط: © مساهمو OpenStreetMap. الأسماء والأرقام في لوحة العرض توضيحية.</div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
