@@ -3,6 +3,16 @@
   'use strict';
 
   var html = document.documentElement;
+
+  /* contact links: address lives in assets/js/config.js */
+  var SITE = window.SITE || {};
+  if (SITE.contactEmail) {
+    [].slice.call(document.querySelectorAll('a[data-contact]')).forEach(function (a) {
+      var kind = a.getAttribute('data-contact');
+      var subject = kind === 'question' ? (SITE.questionSubject || '') : (SITE.demoSubject || '');
+      a.href = 'mailto:' + SITE.contactEmail + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+    });
+  }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = window.matchMedia('(max-width: 700px)').matches;
 

@@ -34,6 +34,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-end">
+      <span class="proto">Prototype</span>
       <a class="lang" href="../" hreflang="ar" lang="ar">ع</a>
       <a class="btn nav-cta" href="#contact">Request a demo</a>
     </div>
@@ -54,7 +55,7 @@
       <div class="hero-copy" id="heroCopy">
         <span class="kicker">Fleet tracking &amp; management</span>
         <h1 class="display">Every vehicle in your fleet.<br>In sight.</h1>
-        <p class="lead">Live map, geofences, instant alerts and export-ready reports. Works with almost any tracker you already own, and goes live the same day it is installed.</p>
+        <p class="lead">Live map, geofences, instant alerts and export-ready reports. This is a design prototype of the platform we are building; the product is in development.</p>
         <div class="hero-actions">
           <a class="btn" href="#contact">Request a demo
             <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -97,7 +98,7 @@
 
 <div class="strip">
   <div class="strip-in">
-    <span class="lbl">Speaks your trackers' protocols:</span>
+    <span class="lbl">Targeted protocols:</span>
     <b>GT06</b><span class="sep"></span>
     <b>TELTONIKA</b><span class="sep"></span>
     <b>QUECLINK</b><span class="sep"></span>
@@ -215,10 +216,11 @@
     <div class="split wide-l">
       <div class="rv">
         <span class="kicker">Devices</span>
-        <h2 class="h2">Any device. Any model.<br>No code.</h2>
-        <p class="lead" style="margin-top:18px">The platform parses device messages itself, whatever the brand or model. A new tracker is defined in settings and starts reporting right away. No release, no developer, no waiting.</p>
-        <p class="lead" style="margin-top:14px">Which means you are not tied to one supplier. Buy what fits the price and the coverage, and add it to the platform yourself.</p>
-        <div class="chips" style="margin-top:26px">
+        <h2 class="h2">A new model.<br>No code.</h2>
+        <p class="lead" style="margin-top:18px">The platform is designed to parse device messages itself. A new model is defined in settings, instead of changing code or waiting for a developer release.</p>
+        <p class="lead" style="margin-top:14px">The point is simple: you should not be tied to one supplier, and you should be able to add what fits the price and coverage yourself.</p>
+        <div class="chips-lbl">Targeted protocols</div>
+        <div class="chips" style="margin-top:14px">
           <span class="chip mono">GT06 / GT06N</span>
           <span class="chip mono">Teltonika FMC</span>
           <span class="chip mono">Queclink GV</span>
@@ -246,25 +248,26 @@
       <div class="rv">
         <span class="kicker">Built for the Saudi market</span>
         <h2 class="h2">It knows your vehicles<br>the way you do.</h2>
-        <p class="lead" style="margin-top:18px">An asset record here is not a plate and a speed. It holds what Saudi operations actually need: registration, insurance, the Transport General Authority, and the VIN. Ready to connect to Wassel when you need it.</p>
+        <p class="lead" style="margin-top:18px">An asset record in this design is not a plate and a speed. It holds what Saudi operations actually need: registration, insurance, the Transport General Authority, and the VIN.</p>
       </div>
       <div class="rv d2">
         <div class="flow">
           <div class="fi"><div class="tx"><h4>Complete asset fields</h4><p>Plate, VIN, make, model, year, registration, insurance and its expiry, TGA details, and capacity.</p></div></div>
           <div class="fi"><div class="tx"><h4>Driver and licence</h4><p>Driving licence, expiry and medical check, with a warning before anything lapses.</p></div></div>
           <div class="fi"><div class="tx"><h4>Local time and calendar</h4><p>Riyadh time on every screen, and reports readable in Hijri or Gregorian dates.</p></div></div>
-          <div class="fi"><div class="tx"><h4>Integration ready</h4><p>Documented APIs for everything you see on screen, for connecting your existing systems.</p></div></div>
+          <div class="fi"><div class="tx"><h4>Integration APIs</h4><p>APIs planned for everything you see on screen, for connecting your existing systems.</p></div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<div class="wrap"><div class="stats-note"><span class="kicker">Design targets</span><p>The figures below come from the design specification we are building to, not from shipped software.</p></div></div>
 <div class="stats">
   <div class="stat rv"><div class="n">14</div><div class="l">configurable alert types</div></div>
   <div class="stat rv d1"><div class="n">5</div><div class="l">geofence shapes</div></div>
   <div class="stat rv d2"><div class="n">260<span>+</span></div><div class="l">asset data fields</div></div>
-  <div class="stat rv d3"><div class="n">10</div><div class="l">core reports, ready</div></div>
+  <div class="stat rv d3"><div class="n">10</div><div class="l">core reports, planned</div></div>
 </div>
 
 <section class="sec" id="operators">
@@ -295,8 +298,8 @@
     </div>
     <div class="faq rv d1">
       <details open>
-        <summary>Does it work with the devices I already have?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans">Most likely yes. The platform supports the protocol families common in the market, and any device that reports on one of them is added from settings. Send us the model and we will confirm before you buy.</div>
+        <summary>Which devices will it support?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">The targeted protocols are GT06, Teltonika, Queclink, JT/T 808, MQTT and HTTP push. Final compatibility with specific models is tested before launch; send us your model and we will confirm.</div>
       </details>
       <details>
         <summary>Do I have to buy the hardware from you?<span class="pm" aria-hidden="true"></span></summary>
@@ -311,8 +314,8 @@
         <div class="ans">Three things: it is not tied to one device or supplier, you can run it under your own brand if you are an operator, and your data exports in full without restriction. The feature list is similar across the market; the difference is flexibility and who owns the data.</div>
       </details>
       <details>
-        <summary>How long does it take to get running?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans">A single vehicle appears on the map minutes after its device is installed. A full fleet depends on how many devices there are and how fast they can be fitted, not on the platform.</div>
+        <summary>Is the product available now?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans">Not yet. This is a design prototype and the platform is in development. What you see describes the intended shape and functions; we share the timeline on request.</div>
       </details>
       <details>
         <summary>Is there a contract or a minimum term?<span class="pm" aria-hidden="true"></span></summary>
@@ -328,13 +331,13 @@
     <div class="cta-in">
       <div class="rv">
         <h2>Ready to see your fleet on the map?</h2>
-        <p class="lead" style="margin-top:18px;max-width:460px">Send the number of vehicles and the device models if you have them, and we will come back with a clear quote within one working day.</p>
+        <p class="lead" style="margin-top:18px;max-width:460px">Send the number of vehicles and the device models if you have them, and we will come back with the specification and the plan.</p>
       </div>
       <div class="rv d2" style="display:flex;flex-wrap:wrap;gap:12px">
-        <a class="btn" href="mailto:karimabdullah337@gmail.com?subject=Marqab%20demo%20request">Request a demo
+        <a class="btn" data-contact="demo" href="#contact">Request a demo
           <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-ghost" href="mailto:karimabdullah337@gmail.com?subject=Marqab%20question">Ask a question</a>
+        <a class="btn btn-ghost" data-contact="question" href="#contact">Ask a question</a>
       </div>
     </div>
   </div>
@@ -355,10 +358,11 @@
       <a href="../" hreflang="ar" lang="ar">العربية</a>
     </div>
     <div>© 2026 Marqab</div>
-    <div class="f-note">Hero footage: Mikhail Nilov via Pexels. Maps: © OpenStreetMap contributors. Names and numbers in the dashboard preview are illustrative.</div>
+    <div class="f-note">This site is a design prototype; the product is in development. Hero footage: Mikhail Nilov via Pexels. Maps: © OpenStreetMap contributors. Names and numbers in the dashboard preview are illustrative.</div>
   </div>
 </footer>
 
+<script src="../assets/js/config.js"></script>
 <script src="../assets/js/site.js" defer></script>
 </body>
 </html>
