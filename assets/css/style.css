@@ -678,3 +678,22 @@ html[lang="ar"] .app-note{font-size:13.5px;line-height:1.95}
 /* LTR: mirror the map legend so it never sits under a pin label */
 html[dir="ltr"] .map-legend{inset-inline-start:auto;inset-inline-end:12px}
 html[dir="ltr"] .map-attrib{inset-inline-end:auto;inset-inline-start:12px}
+
+/* ---- demo: real recording of the app ---- */
+.demo-inner{display:block}
+.demo-head{max-width:620px}
+.demo-head .lead{margin-top:16px}
+.demo-media{
+  margin:clamp(26px,4vw,44px) 0 0;padding:0;
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:#0A0B0D url("../media/live-map-poster.jpg") center/cover no-repeat;line-height:0;
+  box-shadow:0 24px 60px -40px rgba(0,0,0,.9);
+}
+.demo-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0A0B0D}
+.demo-foot{margin-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.demo-cap{margin:0;max-width:62ch;font-size:14px;line-height:1.7;color:#8E8B84}
+html[lang="ar"] .demo-cap{font-size:14.5px;line-height:1.85}
+.demo-foot .app-note{margin-top:0;max-width:62ch}
+@media(prefers-reduced-motion:reduce){
+  .demo-media{transform:none!important}
+}

@@ -289,6 +289,12 @@
 
   if (reduce) {
     html.classList.add('motion-off');
+    Array.prototype.forEach.call(document.querySelectorAll('.demo-video'), function (v) {
+      v.autoplay = false;
+      v.removeAttribute('autoplay');
+      v.controls = true;
+      try { v.pause(); } catch (e) {}
+    });
     var stage = canvas.parentNode;
     canvas.style.display = 'none';
     stage.style.backgroundImage = 'url("' + url(0) + '")';
