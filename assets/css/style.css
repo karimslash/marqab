@@ -159,6 +159,8 @@ html[dir="rtl"] .btn .arw{transform:scaleX(-1)}
 @media(max-width:999px){
   .nav-links{display:none}
   .nav-end{margin-inline-start:auto}
+}
+@media(max-width:759px){
   .nav .btn.nav-cta{display:none}
 }
 
@@ -503,7 +505,7 @@ html.motion-off .step{position:static;opacity:1;transform:none;margin-top:18px}
 .proto::before{
   content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 auto;
 }
-@media(max-width:900px){ .proto{display:none} }
+@media(max-width:900px){ .nav .proto{display:none} }
 
 .chips-lbl{
   font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
@@ -547,3 +549,132 @@ html[lang="ar"] .strip-in .say{font-size:14.5px}
   display:block;margin-top:18px;font-size:12px;color:#8E8B84;letter-spacing:.01em;
 }
 html[lang="ar"] .hero-note{letter-spacing:0;font-size:12.5px}
+
+/* ======================================================================
+   PAGE MOTION — reveals, staggers, product-screen scenes, parallax
+   ====================================================================== */
+html{scroll-behavior:smooth}
+
+/* staggered groups */
+[data-stagger] > *{
+  opacity:0;transform:translateY(16px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease);
+  transition-delay:calc(var(--i,0) * 70ms);
+}
+[data-stagger].in > *{opacity:1;transform:none}
+
+/* the dashboard plays itself when it comes into view */
+.dash .route path.base{
+  stroke-dasharray:1400;stroke-dashoffset:1400;
+  transition:stroke-dashoffset 1.9s var(--ease);
+}
+.dash.in .route path.base{stroke-dashoffset:0}
+.dash .route path.live{opacity:0;transition:opacity 1s var(--ease) .85s}
+.dash.in .route path.live{opacity:1}
+
+.dash .pin{
+  opacity:0;transform:translate(-50%,-50%) scale(.4);
+  transition:opacity .55s var(--ease),transform .55s var(--ease);
+  transition-delay:calc(.45s + var(--i,0) * 110ms);
+}
+.dash.in .pin{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+.dash .geofence{
+  opacity:0;transform:translate(-50%,-50%) scale(.7);
+  transition:opacity .7s var(--ease) .3s,transform .9s var(--ease) .3s;
+}
+.dash.in .geofence{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+.dash .vrow{
+  opacity:0;transform:translateY(10px);
+  transition:opacity .55s var(--ease),transform .55s var(--ease);
+  transition-delay:calc(.25s + var(--i,0) * 65ms);
+}
+.dash.in .vrow{opacity:1;transform:none}
+
+.dash .map-img{transition:transform 2.6s var(--ease)}
+.dash.in .map-img{transform:scale(1.05) rotate(-3deg)}
+
+.dash .dash-foot span{
+  opacity:0;transform:translateY(8px);
+  transition:opacity .6s var(--ease),transform .6s var(--ease);
+  transition-delay:calc(.5s + var(--i,0) * 80ms);
+}
+.dash.in .dash-foot span{opacity:1;transform:none}
+
+/* the app button: one obvious way into the product */
+.app-btn{
+  border-color:rgba(226,182,113,.38);color:#F1DFC4;
+  background:rgba(226,182,113,.06);
+}
+.app-btn:hover{background:rgba(226,182,113,.14);border-color:rgba(226,182,113,.62);color:#FBF0DE}
+.app-btn .ext{width:13px;height:13px;opacity:.7}
+.app-btn:hover .ext{opacity:1}
+
+/* where things live */
+.app-note{
+  margin-top:22px;max-width:44ch;
+  font-size:13px;line-height:1.75;color:#8E8B84;
+  border-inline-start:2px solid rgba(226,182,113,.45);
+  padding-inline-start:13px;
+}
+html[lang="ar"] .app-note{font-size:13.5px;line-height:1.95}
+
+@media(prefers-reduced-motion:reduce){
+  [data-stagger] > *{opacity:1;transform:none;transition:none}
+  .dash .route path.base{stroke-dashoffset:0;transition:none}
+  .dash .route path.live{opacity:1;transition:none}
+  .dash .pin,.dash .geofence,.dash .vrow,.dash .dash-foot span{opacity:1;transform:none;transition:none}
+  .dash .pin{transform:translate(-50%,-50%)}
+  .dash .geofence{transform:translate(-50%,-50%)}
+  .dash .map-img{transform:scale(1.15) rotate(-4deg);transition:none}
+}
+
+/* ======================================================================
+   RESPONSIVE PASS — 390 / 768 / 1280 / 1600
+   ====================================================================== */
+@media(max-width:700px){
+  .hero{height:320vh}
+  .step{width:100%}
+  .step p{font-size:15px}
+  .strip-in{gap:8px 14px;padding-block:20px}
+  .strip-in .say{font-size:13.5px;line-height:1.6}
+  .app-note{max-width:none}
+  .demo-card{padding:20px}
+  .f-in{gap:18px}
+}
+@media(max-width:420px){
+  .nav-in{gap:12px}
+  .nav-end{gap:10px}
+  .app-btn{padding-inline:12px;font-size:12.5px}
+  .lang{padding:6px 10px}
+  .brand{font-size:16px}
+  .brand .lat{display:none}
+}
+@media(min-width:760px) and (max-width:999px){
+  .nav-in{height:68px}
+  .hero-copy .display{font-size:clamp(2.1rem,4.6vw,3rem)}
+}
+@media(min-width:1440px){
+  :root{--max:1320px}
+  .hero-inner{padding-bottom:clamp(60px,9vh,110px)}
+}
+
+/* app button label: full on wide screens, short on phones */
+.app-btn .lbl-lg{display:none}
+.app-btn .lbl-sm{display:inline}
+@media(min-width:1000px){
+  .app-btn .lbl-lg{display:inline}
+  .app-btn .lbl-sm{display:none}
+}
+@media(max-width:700px){
+  .pin .tag{display:none}
+}
+
+/* kicker hairline draws itself when a section arrives */
+.rv .kicker::before{width:0;transition:width .9s var(--ease) .12s}
+.rv.in .kicker::before{width:22px}
+
+/* LTR: mirror the map legend so it never sits under a pin label */
+html[dir="ltr"] .map-legend{inset-inline-start:auto;inset-inline-end:12px}
+html[dir="ltr"] .map-attrib{inset-inline-end:auto;inset-inline-start:12px}

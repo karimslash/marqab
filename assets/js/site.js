@@ -1,11 +1,14 @@
-/* MARQAB — hero scroll sequence, reveals, nav */
+/* MARQAB — hero sequence, page motion, reveals, nav */
 (function () {
   'use strict';
 
   var html = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = window.matchMedia('(max-width: 700px)').matches;
 
-  /* contact links: address lives in assets/js/config.js */
+  /* -------------------------------------------------- links from config */
   var SITE = window.SITE || {};
+
   if (SITE.contactEmail) {
     [].slice.call(document.querySelectorAll('a[data-contact]')).forEach(function (a) {
       var kind = a.getAttribute('data-contact');
@@ -13,8 +16,14 @@
       a.href = 'mailto:' + SITE.contactEmail + (subject ? '?subject=' + encodeURIComponent(subject) : '');
     });
   }
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var small = window.matchMedia('(max-width: 700px)').matches;
+
+  if (SITE.appUrl) {
+    [].slice.call(document.querySelectorAll('a[data-app]')).forEach(function (a) {
+      a.href = SITE.appUrl;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  }
 
   /* ---------------------------------------------------------------- nav */
   var nav = document.getElementById('nav');
@@ -26,16 +35,104 @@
   navState();
 
   /* ------------------------------------------------------------ reveals */
-  var rvs = [].slice.call(document.querySelectorAll('.rv'));
+  [].slice.call(document.querySelectorAll('[data-stagger]')).forEach(function (g) {
+    [].slice.call(g.children).forEach(function (c, i) { c.style.setProperty('--i', i); });
+  });
+
+  ['.dash .pin', '.dash .vrow', '.dash .dash-foot span'].forEach(function (sel) {
+    [].slice.call(document.querySelectorAll(sel)).forEach(function (el, i) {
+      el.style.setProperty('--i', i);
+    });
+  });
+
+  var rvs = [].slice.call(document.querySelectorAll('.rv, .dash'));
+  function markIn(el) { el.classList.add('in'); }
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        if (e.isIntersecting) { markIn(e.target); io.unobserve(e.target); }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     rvs.forEach(function (el) { io.observe(el); });
   } else {
-    rvs.forEach(function (el) { el.classList.add('in'); });
+    rvs.forEach(markIn);
+  }
+
+  /* ----------------------------------------------------------- counters */
+  var arDigits = '٠١٢٣٤٥٦٧٨٩';
+  var isAr = html.getAttribute('lang') === 'ar';
+
+  function localize(str) {
+    if (!isAr) return str;
+    return str.replace(/[0-9]/g, function (d) { return arDigits[+d]; }).replace(/,/g, '٬');
+  }
+
+  function render(el, v) {
+    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var s = dec ? v.toFixed(dec) : String(Math.round(v));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    el.textContent = localize(s) + (el.getAttribute('data-suffix') || '');
+  }
+
+  var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+
+  function runCount(el) {
+    var to = parseFloat(el.getAttribute('data-count')) || 0;
+    if (reduce) { render(el, to); return; }
+    var t0 = 0;
+    var dur = 1100;
+    render(el, 0);
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      render(el, to * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (counters.length) {
+    if ('IntersectionObserver' in window) {
+      var cio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); }
+        });
+      }, { threshold: 0.6 });
+      counters.forEach(function (el) { cio.observe(el); });
+    } else {
+      counters.forEach(function (el) { render(el, parseFloat(el.getAttribute('data-count')) || 0); });
+    }
+  }
+
+  /* ----------------------------------------------------------- parallax */
+  var para = [].slice.call(document.querySelectorAll('[data-parallax]'));
+  var paraTick = false;
+
+  function parallax() {
+    paraTick = false;
+    var vh = window.innerHeight;
+    for (var i = 0; i < para.length; i++) {
+      var el = para[i];
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -240 || r.top > vh + 240) continue;
+      var mid = r.top + r.height / 2;
+      var d = (mid - vh / 2) / vh;
+      var amt = parseFloat(el.getAttribute('data-parallax')) || 0;
+      el.style.transform = 'translate3d(0,' + (-d * amt * vh).toFixed(1) + 'px,0)';
+    }
+  }
+
+  function askParallax() {
+    if (reduce || !para.length || paraTick) return;
+    paraTick = true;
+    requestAnimationFrame(parallax);
+  }
+
+  if (para.length && !reduce) {
+    askParallax();
+    window.addEventListener('scroll', askParallax, { passive: true });
+    window.addEventListener('resize', askParallax);
   }
 
   /* --------------------------------------------------------------- hero */
@@ -94,8 +191,11 @@
     current = i;
   }
 
+  /* on phones keep every other frame: half the bytes, same motion */
+  function wanted(i) { return !small || i % 2 === 0 || i === TOTAL - 1; }
+
   function loadFrame(i, prio) {
-    if (frames[i]) return;
+    if (frames[i] || !wanted(i)) return;
     var im = new Image();
     var rec = { el: im, ok: false };
     frames[i] = rec;
@@ -132,8 +232,6 @@
     var p = (-rect.top) / h;
     return p < 0 ? 0 : p > 1 ? 1 : p;
   }
-
-  function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
 
   function paint(p) {
     var idx = Math.round(p * (TOTAL - 1));
@@ -189,7 +287,7 @@
     });
   }
 
-  if (reduce || small) {
+  if (reduce) {
     html.classList.add('motion-off');
     var stage = canvas.parentNode;
     canvas.style.display = 'none';
@@ -207,6 +305,7 @@
   window.addEventListener('resize', function () {
     sizeCanvas();
     draw(Math.round(progress() * (TOTAL - 1)));
+    askParallax();
   });
   window.addEventListener('orientationchange', function () {
     setTimeout(function () { sizeCanvas(); draw(Math.round(progress() * (TOTAL - 1))); }, 240);

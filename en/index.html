@@ -36,6 +36,9 @@
     <div class="nav-end">
       <span class="proto">Prototype</span>
       <a class="lang" href="../" hreflang="ar" lang="ar">ع</a>
+      <a class="btn btn-ghost app-btn" data-app href="https://files.instinct.com/bdkvfczdf8bf" target="_blank" rel="noopener"><span class="lbl-lg">Open the app</span><span class="lbl-sm">App</span>
+        <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </a>
       <a class="btn nav-cta" href="#contact">Request a demo</a>
     </div>
   </div>
@@ -114,7 +117,8 @@
       <p class="lead">Vehicles, drivers, trips and alerts in one place.</p>
     </div>
 
-<div class="dash rv d1" role="img" aria-label="Dashboard preview: Riyadh map with vehicle routes and fleet list">
+    <div class="rv">
+<div class="dash" data-parallax="0.055" role="img" aria-label="Dashboard preview: Riyadh map with vehicle routes and fleet list">
       <div class="dash-top">
         <div class="dots"><i></i><i></i><i></i></div>
         <span class="crumb"><b>Fleet</b> / Live map</span>
@@ -146,7 +150,7 @@
         </div>
 
         <div class="side">
-          <div class="side-h"><span class="t">Vehicles</span><span class="c">124 vehicles</span></div>
+          <div class="side-h"><span class="t">Vehicles</span><span class="c"><b data-count="124" data-suffix=" vehicles">124 vehicles</b></span></div>
           <div class="vrow"><i class="st mv"></i><span class="nm">SAR-4821 · Hilux</span><span class="pl">4821</span><span class="sp">84 km/h</span></div>
           <div class="vrow"><i class="st mv"></i><span class="nm">SAR-7730 · Accent</span><span class="pl">7730</span><span class="sp">62 km/h</span></div>
           <div class="vrow"><i class="st id"></i><span class="nm">SAR-1094 · Camry</span><span class="pl">1094</span><span class="sp">Idle</span></div>
@@ -157,11 +161,16 @@
       </div>
 
       <div class="dash-foot">
-        <span>Distance today <b>1,284 km</b></span>
-        <span>Engine hours <b>341 h</b></span>
-        <span>Open alerts <b>3</b></span>
+        <span>Distance today <b data-count="1284" data-suffix=" km">1,284 km</b></span>
+        <span>Engine hours <b data-count="341" data-suffix=" h">341 h</b></span>
+        <span>Open alerts <b data-count="3">3</b></span>
         <span>Last update <b>8s ago</b></span>
       </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -175,7 +184,7 @@
       <p class="lead">The things an operator uses every day.</p>
     </div>
 
-    <div class="grid cols-3 rv d1">
+    <div class="grid cols-3 rv d1" data-stagger>
       <div class="cell">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
         <h3>Live tracking</h3>
@@ -221,7 +230,7 @@
       </div>
 
       <div class="rv d2">
-        <div class="flow">
+        <div class="flow rv" data-stagger>
           <div class="fi"><span class="num">01</span><div class="tx"><h4>Your device</h4><p>Send us the model, and we confirm it works.</p></div></div>
           <div class="fi"><span class="num">02</span><div class="tx"><h4>Install</h4><p>A device and a SIM. That is the whole job.</p></div></div>
           <div class="fi"><span class="num">03</span><div class="tx"><h4>First signal</h4><p>The vehicle appears on the map. Attach the driver and the branch.</p></div></div>
@@ -239,16 +248,17 @@
         <span class="kicker">See it working</span>
         <h2 class="h2">Don't wait for a demo call.<br>Watch it run.</h2>
         <p class="lead" style="margin-top:18px">A vehicle reports its position, the map draws the route, the trip records. The same thing your customer sees.</p>
+        <p class="app-note">This site is the introduction. The day-to-day work happens in the app, and what opens now is a working prototype.</p>
       </div>
       <div class="rv d2">
-        <div class="demo-card">
+        <div class="demo-card" data-parallax="0.045">
           <span class="proto">Working prototype</span>
           <ul class="demo-list">
             <li>A simulation, running live.</li>
             <li>Every point on the map came from a real device message, not an animation.</li>
             <li>Open it in a minute, no signup.</li>
           </ul>
-          <a class="btn" href="https://files.instinct.com/bdkvfczdf8bf" target="_blank" rel="noopener">Open the prototype
+          <a class="btn" href="https://files.instinct.com/bdkvfczdf8bf" target="_blank" rel="noopener">Open the app
             <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <span class="demo-note">Opens in a new window.</span>
@@ -268,7 +278,7 @@
         <p class="lead" style="margin-top:18px">Registration, insurance, the Transport General Authority and the driver's licence, where they belong.</p>
       </div>
       <div class="rv d2">
-        <div class="flow">
+        <div class="flow rv" data-stagger>
           <div class="fi"><div class="tx"><h4>Vehicle record</h4><p>Plate, VIN, registration, insurance and its expiry.</p></div></div>
           <div class="fi"><div class="tx"><h4>Driver</h4><p>Licence and medical check, with a warning before anything lapses.</p></div></div>
           <div class="fi"><div class="tx"><h4>Local time and calendar</h4><p>Riyadh time, and Hijri or Gregorian dates.</p></div></div>
@@ -289,7 +299,7 @@
         <p class="lead" style="margin-top:18px">Your platform, your logo, each customer in their own space.</p>
       </div>
       <div class="rv d2">
-        <div class="flow">
+        <div class="flow rv" data-stagger>
           <div class="fi"><span class="num">01</span><div class="tx"><h4>Your name, not ours</h4><p>Your customer opens their own link with their logo, and never sees your other customers.</p></div></div>
           <div class="fi"><span class="num">02</span><div class="tx"><h4>Each customer's data apart</h4><p>One customer's data never mixes with another's.</p></div></div>
           <div class="fi"><span class="num">03</span><div class="tx"><h4>Billing, ready</h4><p>Active vehicles per customer and what they owe, in one report.</p></div></div>
@@ -333,7 +343,7 @@
 
 <!-- ============ CTA ============ -->
 <section class="cta" id="contact">
-  <div class="glow" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true" data-parallax="0.07"></div>
   <div class="wrap">
     <div class="cta-in">
       <div class="rv">

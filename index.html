@@ -36,6 +36,9 @@
     <div class="nav-end">
       <span class="proto">نموذج أولي</span>
       <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+      <a class="btn btn-ghost app-btn" data-app href="https://files.instinct.com/bdkvfczdf8bf" target="_blank" rel="noopener"><span class="lbl-lg">افتح التطبيق</span><span class="lbl-sm">التطبيق</span>
+        <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </a>
       <a class="btn nav-cta" href="#contact">اطلب عرضًا</a>
     </div>
   </div>
@@ -114,7 +117,8 @@
       <p class="lead">المركبات والسواق والرحلات والتنبيهات في شاشة واحدة.</p>
     </div>
 
-<div class="dash rv d1" role="img" aria-label="لقطة من لوحة التحكم: خريطة الرياض مع مسارات المركبات وقائمة الأسطول">
+    <div class="rv">
+<div class="dash" data-parallax="0.055" role="img" aria-label="لقطة من لوحة التحكم: خريطة الرياض مع مسارات المركبات وقائمة الأسطول">
       <div class="dash-top">
         <div class="dots"><i></i><i></i><i></i></div>
         <span class="crumb"><b>الأسطول</b> / الخريطة الحيّة</span>
@@ -146,7 +150,7 @@
         </div>
 
         <div class="side">
-          <div class="side-h"><span class="t">المركبات</span><span class="c">١٢٤ مركبة</span></div>
+          <div class="side-h"><span class="t">المركبات</span><span class="c"><b data-count="124" data-suffix=" مركبة">١٢٤ مركبة</b></span></div>
           <div class="vrow"><i class="st mv"></i><span class="nm">SAR-4821 · هايلوكس</span><span class="pl">ح-ب-ط ٤٨٢١</span><span class="sp">٨٤ كم/س</span></div>
           <div class="vrow"><i class="st mv"></i><span class="nm">SAR-7730 · أكسنت</span><span class="pl">ح-ب-ط ٧٧٣٠</span><span class="sp">٦٢ كم/س</span></div>
           <div class="vrow"><i class="st id"></i><span class="nm">SAR-1094 · كامري</span><span class="pl">ح-ب-ط ١٠٩٤</span><span class="sp">متوقفة</span></div>
@@ -157,11 +161,15 @@
       </div>
 
       <div class="dash-foot">
-        <span>مسافة اليوم <b>١٬٢٨٤ كم</b></span>
-        <span>ساعات التشغيل <b>٣٤١ س</b></span>
-        <span>تنبيهات مفتوحة <b>٣</b></span>
+        <span>مسافة اليوم <b data-count="1284" data-suffix=" كم">١٬٢٨٤ كم</b></span>
+        <span>ساعات التشغيل <b data-count="341" data-suffix=" س">٣٤١ س</b></span>
+        <span>تنبيهات مفتوحة <b data-count="3">٣</b></span>
         <span>آخر تحديث <b>قبل ٨ ثوانٍ</b></span>
       </div>
+    </div>
+    </div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -175,7 +183,7 @@
       <p class="lead">اللي يستخدمه المشغّل كل يوم.</p>
     </div>
 
-    <div class="grid cols-3 rv d1">
+    <div class="grid cols-3 rv d1" data-stagger>
       <div class="cell">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
         <h3>تتبع مباشر</h3>
@@ -221,7 +229,7 @@
       </div>
 
       <div class="rv d2">
-        <div class="flow">
+        <div class="flow rv" data-stagger>
           <div class="fi"><span class="num">01</span><div class="tx"><h4>جهازك</h4><p>أرسل لنا موديل جهازك، ونأكد لك إنه يشتغل.</p></div></div>
           <div class="fi"><span class="num">02</span><div class="tx"><h4>التركيب</h4><p>التركيب ما هو أكثر من جهاز وشريحة.</p></div></div>
           <div class="fi"><span class="num">03</span><div class="tx"><h4>أول إشارة</h4><p>تظهر المركبة على الخريطة، وتربطها بالسائق والفرع.</p></div></div>
@@ -239,16 +247,17 @@
         <span class="kicker">شوفها شغّالة</span>
         <h2 class="h2">لا تنتظر مكالمة.<br>شوفها تشتغل الحين.</h2>
         <p class="lead" style="margin-top:18px">مركبة ترسل موقعها، والخريطة ترسم المسار، والرحلة تتسجّل. نفس اللي يشوفه عميلك.</p>
+        <p class="app-note">هذا الموقع تعريفي. العمل اليومي في التطبيق، واللي يفتح الآن نسخة تجريبية.</p>
       </div>
       <div class="rv d2">
-        <div class="demo-card">
+        <div class="demo-card" data-parallax="0.045">
           <span class="proto">نموذج يعمل الآن</span>
           <ul class="demo-list">
             <li>محاكاة تعمل الآن.</li>
             <li>كل نقطة على الخريطة جاية من رسالة جهاز فعلية، مو رسمة.</li>
             <li>تفتحه في دقيقة، بدون تسجيل.</li>
           </ul>
-          <a class="btn" href="https://files.instinct.com/bdkvfczdf8bf" target="_blank" rel="noopener">افتح النموذج
+          <a class="btn" href="https://files.instinct.com/bdkvfczdf8bf" target="_blank" rel="noopener">افتح التطبيق
             <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <span class="demo-note">يفتح في نافذة جديدة.</span>
@@ -268,7 +277,7 @@
         <p class="lead" style="margin-top:18px">الاستمارة، والتأمين، وهيئة النقل، ورخصة السائق، في مكانها.</p>
       </div>
       <div class="rv d2">
-        <div class="flow">
+        <div class="flow rv" data-stagger>
           <div class="fi"><div class="tx"><h4>بيانات المركبة</h4><p>اللوحة، والهيكل، والاستمارة، والتأمين وتاريخ انتهائه.</p></div></div>
           <div class="fi"><div class="tx"><h4>السائق</h4><p>الرخصة والفحص الطبي، وتنبيه قبل الانتهاء.</p></div></div>
           <div class="fi"><div class="tx"><h4>توقيت وتقويم محليان</h4><p>توقيت الرياض، وتاريخ هجري أو ميلادي.</p></div></div>
@@ -289,7 +298,7 @@
         <p class="lead" style="margin-top:18px">منصتك، بشعارك، وكل عميل في مساحته.</p>
       </div>
       <div class="rv d2">
-        <div class="flow">
+        <div class="flow rv" data-stagger>
           <div class="fi"><span class="num">01</span><div class="tx"><h4>اسمك، لا اسمنا</h4><p>عميلك يفتح رابطه بشعاره، وما يشوف عملاءك الآخرين.</p></div></div>
           <div class="fi"><span class="num">02</span><div class="tx"><h4>بيانات كل عميل لحالها</h4><p>ما تختلط ببيانات عميل ثاني.</p></div></div>
           <div class="fi"><span class="num">03</span><div class="tx"><h4>فوترة جاهزة</h4><p>المركبات النشطة لكل عميل، وتقرير بما يستحق.</p></div></div>
@@ -333,7 +342,7 @@
 
 <!-- ============ CTA ============ -->
 <section class="cta" id="contact">
-  <div class="glow" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true" data-parallax="0.07"></div>
   <div class="wrap">
     <div class="cta-in">
       <div class="rv">
