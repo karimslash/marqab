@@ -3,6 +3,31 @@
   'use strict';
 
   var html = document.documentElement;
+  // mobile menu
+  var burger = document.querySelector('[data-burger]');
+  var sheet = document.getElementById('navsheet');
+  function closeMenu() {
+    if (!sheet || !burger) return;
+    sheet.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+  if (burger && sheet) {
+    burger.addEventListener('click', function () {
+      var open = sheet.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(sheet.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', function () { setTimeout(closeMenu, 120); });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    document.addEventListener('click', function (e) {
+      if (!sheet.classList.contains('open')) return;
+      if (sheet.contains(e.target) || burger.contains(e.target)) return;
+      closeMenu();
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1000) closeMenu(); });
+  }
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = window.matchMedia('(max-width: 700px)').matches;
 
