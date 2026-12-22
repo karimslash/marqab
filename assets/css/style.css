@@ -728,3 +728,11 @@ section[id],#hero{scroll-margin-top:84px}
 @media(min-width:1000px){ .nav-sheet{display:none!important} }
 @media(max-width:559px){ .nav .btn.nav-cta{display:none} }
 @media(min-width:560px) and (max-width:999px){ .nav .btn.nav-cta{display:inline-flex} }
+
+/* phones: primary action stays in the header, the app moves into the menu */
+@media(max-width:559px){
+  .nav .btn.app-btn{display:none}
+  .nav .btn.nav-cta{display:inline-flex;height:38px;padding-inline:15px;font-size:13px}
+}
+.nav-sheet-app{margin-top:10px;width:100%;justify-content:center}
+@media(min-width:560px){ .nav-sheet-app{display:none} }
