@@ -3,6 +3,36 @@
   'use strict';
 
   var html = document.documentElement;
+  // header fit: never wrap a label; drop the lowest-priority items into the menu first
+  (function () {
+    var nav = document.querySelector('.nav');
+    var inner = nav && nav.querySelector('.nav-in');
+    if (!nav || !inner) return;
+    var STEPS = ['fit-1', 'fit-2', 'fit-3', 'fit-4'];
+    function overflow() { return inner.scrollWidth - inner.clientWidth > 1; }
+    function fit() {
+      nav.classList.remove.apply(nav.classList, STEPS);
+      for (var i = 0; i < STEPS.length; i++) {
+        if (!overflow()) break;
+        nav.classList.add(STEPS[i]);
+      }
+      // burger must be reachable whenever the inline links are gone
+      if (nav.classList.contains('fit-4') || window.innerWidth < 1000) {
+        nav.classList.add('needs-burger');
+      } else {
+        nav.classList.remove('needs-burger');
+      }
+    }
+    window.__fitNav = fit;
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit).catch(function () {});
+    window.addEventListener('load', fit);
+    setTimeout(fit, 250);
+    setTimeout(fit, 900);
+  })();
+
   // mobile menu
   var burger = document.querySelector('[data-burger]');
   var sheet = document.getElementById('navsheet');

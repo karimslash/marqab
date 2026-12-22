@@ -736,3 +736,18 @@ section[id],#hero{scroll-margin-top:84px}
 }
 .nav-sheet-app{margin-top:10px;width:100%;justify-content:center}
 @media(min-width:560px){ .nav-sheet-app{display:none} }
+
+
+/* ---- header that cannot wrap, ever ---- */
+.nav-in{flex-wrap:nowrap;min-width:0}
+.nav-links a,.nav .proto,.nav .lang,.nav .btn,.nav-sheet a{white-space:nowrap}
+.nav .btn,.nav .lang,.nav .proto,.nav-links a{flex:0 0 auto}
+.nav .brand{flex:0 0 auto}
+.nav.fit-1 .proto{display:none}
+.nav.fit-2 .lang{display:none}
+.nav.fit-3 .app-btn .lbl-lg{display:none}
+.nav.fit-3 .app-btn .lbl-sm{display:inline}
+.nav.fit-4 .nav-links{display:none}
+.nav.fit-4 .burger{display:inline-flex}
+.nav.needs-burger .burger{display:inline-flex}
+.nav:not(.needs-burger) .burger{display:none}
