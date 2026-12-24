@@ -1,4 +1,4 @@
-# Marqab — landing site
+# Darb — landing site
 
 Static marketing site for a fleet-tracking platform aimed at the Saudi market.
 Arabic-first (RTL) with an English version under `/en/`.

@@ -1,4 +1,4 @@
-/* MARQAB — hero sequence, page motion, reveals, nav */
+/* DARB — hero sequence, page motion, reveals, nav */
 (function () {
   'use strict';
 
