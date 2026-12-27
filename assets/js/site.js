@@ -200,6 +200,7 @@
   var hudLon = document.getElementById('hudLon');
   var hudBar = document.getElementById('hudBar');
   var hint = document.getElementById('scrollHint');
+  var trail = document.getElementById('heroTrail');
 
   if (!hero || !canvas) return;
 
@@ -210,6 +211,23 @@
   var poster = null;
   var current = -1;
   var ctx = canvas.getContext('2d', { alpha: false });
+
+  /* HUD acquires a fix on load, then the scroll drives it */
+  var hudReady = false;
+  if (hudSpeed && !reduce) {
+    var ht0 = 0;
+    requestAnimationFrame(function hudTick(ts) {
+      if (hudReady) return;
+      if (!ht0) ht0 = ts;
+      var k = Math.min(1, (ts - ht0) / 1500);
+      var e = 1 - Math.pow(1 - k, 3);
+      hudSpeed.textContent = Math.round(70 * e) + ' km/h';
+      hudLat.textContent = (24.7136 * e).toFixed(4);
+      hudLon.textContent = (46.6753 * e).toFixed(4);
+      if (hudBar) hudBar.style.width = (e * 3).toFixed(1) + '%';
+      if (k < 1) requestAnimationFrame(hudTick);
+    });
+  }
 
   function url(i) {
     var n = i + 1;
@@ -310,8 +328,10 @@
     }
 
     if (hint) hint.style.opacity = p > 0.02 ? '0' : '1';
+    if (trail) trail.style.width = (p * 100).toFixed(2) + '%';
 
     if (hudSpeed) {
+      if (p > 0.004) hudReady = true;
       var sp = Math.round(70 + Math.sin(p * 9) * 14 + p * 10);
       hudSpeed.textContent = sp + ' km/h';
       hudLat.textContent = (24.7136 + p * 0.086).toFixed(4);
@@ -372,4 +392,46 @@
   window.addEventListener('orientationchange', function () {
     setTimeout(function () { sizeCanvas(); draw(Math.round(progress() * (TOTAL - 1))); }, 240);
   });
+})();
+
+/* route scene */
+(function () {
+  var scene = document.getElementById('routeScene');
+  if (!scene) return;
+  var draw = document.getElementById('rsDraw');
+  var car = document.getElementById('rsCar');
+  if (!draw || !car || !draw.getTotalLength) return;
+  var len = 0;
+  try { len = draw.getTotalLength(); } catch (e) { return; }
+  if (!len) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking = false, arrived = false;
+  draw.style.strokeDasharray = len + ' ' + len;
+  draw.style.strokeDashoffset = len;
+
+  function place(q) {
+    var at = len * q;
+    var a = draw.getPointAtLength(at);
+    var b = draw.getPointAtLength(Math.min(len, at + 2));
+    var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    car.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+    draw.style.strokeDashoffset = (len * (1 - q)).toFixed(1);
+    if (!arrived && q > 0.93) { arrived = true; scene.classList.add('arrived'); }
+  }
+
+  function frame() {
+    ticking = false;
+    var r = scene.getBoundingClientRect();
+    var vh = window.innerHeight || 800;
+    var q = ((vh - r.top) / (vh + r.height) - 0.12) / 0.62;
+    place(q < 0 ? 0 : q > 1 ? 1 : q);
+  }
+  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+
+  if (reduce) { place(1); }
+  else {
+    frame();
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+  }
 })();

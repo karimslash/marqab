@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#08090A">
 <link rel="preload" href="assets/fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20261227a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227b">
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23E2B671'/%3E%3Cpath d='M4 20V9m0 0 8-5 8 5M4 20h16' fill='none' stroke='%231A1408' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="https://karimslash.github.io/marqab/assets/img/og-darb.jpg">
@@ -80,6 +80,7 @@
     <div class="stage-scrim top"></div>
     <div class="stage-scrim side"></div>
     <div class="ticks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="hero-trail" aria-hidden="true"><i id="heroTrail"></i></div>
 
     <div class="hero-inner">
       <div class="hero-copy" id="heroCopy">
@@ -129,7 +130,7 @@
 <!-- ============ STRIP ============ -->
 <div class="strip">
   <div class="strip-in">
-    <span class="lbl">التوافق</span>
+    <span class="lbl">التوافق ✅</span>
     <b class="say">يشتغل مع أجهزة التتبع اللي عندك.</b>
   </div>
 </div>
@@ -138,7 +139,7 @@
 <section class="sec" id="platform">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="kicker">المنصة</span>
+      <span class="kicker">المنصة 🗺️</span>
       <h2 class="h2">لوحة واحدة تكفي.</h2>
       <p class="lead">المركبات والسواق والرحلات والتنبيهات في شاشة واحدة.</p>
     </div>
@@ -214,6 +215,10 @@
     </div>
     </div>
     </div>
+    </div>
+    </div>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -266,7 +271,7 @@
   <div class="wrap">
     <div class="split wide-l">
       <div class="rv">
-        <span class="kicker">الأجهزة</span>
+        <span class="kicker">الأجهزة 📡</span>
         <h2 class="h2">أجهزتك الحالية<br>تكفي.</h2>
         <p class="lead" style="margin-top:18px">نربط أجهزة التتبع اللي عندك، فما تحتاج تستبدل شيئًا.</p>
       </div>
@@ -279,6 +284,21 @@
         </div>
       </div>
     </div>
+    <figure class="scene rv" id="routeScene">
+      <svg viewBox="0 0 800 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <path class="rs-base" d="M58 176C176 176 194 118 306 114C398 111 428 64 524 70C610 75 650 92 702 92"/>
+        <path class="rs-draw" id="rsDraw" d="M58 176C176 176 194 118 306 114C398 111 428 64 524 70C610 75 650 92 702 92"/>
+        <circle class="rs-zone" cx="702" cy="92" r="42"/>
+        <circle class="rs-zone-in" cx="702" cy="92" r="42"/>
+        <circle class="rs-start" cx="58" cy="176" r="3.4"/>
+        <g class="rs-car" id="rsCar" transform="translate(58,176)">
+          <rect x="-12" y="-5.6" width="24" height="11.2" rx="3.4"/>
+          <rect class="rs-w" x="-4.6" y="-3.2" width="5.6" height="6.4" rx="1.4"/>
+          <rect class="rs-w" x="2.6" y="-3.2" width="4.4" height="6.4" rx="1.4"/>
+        </g>
+      </svg>
+      <figcaption class="scene-cap">أول إشارة تظهر على الخريطة، والمسار يرسم معها. ثم نطاق، وتنبيه عند الخروج منه.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -334,7 +354,7 @@
   <div class="wrap">
     <div class="split wide-l">
       <div class="rv">
-        <span class="kicker">للمشغلين</span>
+        <span class="kicker">للمشغلين 🤝</span>
         <h2 class="h2">بِع التتبع باسمك.</h2>
         <p class="lead" style="margin-top:18px">منصتك، بشعارك، وكل عميل في مساحته.</p>
       </div>
@@ -421,6 +441,6 @@
 </footer>
 
 <script src="assets/js/config.js"></script>
-<script src="assets/js/site.js?v=20261227a" defer></script>
+<script src="assets/js/site.js?v=20261227b" defer></script>
 </body>
 </html>
