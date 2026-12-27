@@ -761,3 +761,42 @@ details summary:hover .pm::before,details summary:hover .pm::after{background:va
 a:focus-visible,button:focus-visible,summary:focus-visible{
   outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;
 }
+
+/* phones: one still instead of a frame sequence */
+@media(max-width:700px){
+  .hero{height:170vh}
+  #heroCanvas{display:none}
+  .stage{
+    background-image:url("../img/hero-still.webp");
+    background-position:center;background-size:cover;background-repeat:no-repeat;
+  }
+  @supports (background-image:image-set(url("../img/hero-still.avif") type("image/avif"))){
+    .stage{background-image:image-set(url("../img/hero-still.avif") type("image/avif"),url("../img/hero-still.webp") type("image/webp"))}
+  }
+  .hero-trail{display:none}
+  .stage-scrim{
+    background:linear-gradient(to top,rgba(8,9,10,.95) 0%,rgba(8,9,10,.86) 22%,rgba(8,9,10,.56) 45%,rgba(8,9,10,.24) 70%,rgba(8,9,10,.10) 100%);
+  }
+}
+
+/* the recording holds on its poster until someone taps it */
+.demo-media{position:relative}
+.demo-play{
+  display:none;position:absolute;inset:0;width:100%;height:100%;
+  align-items:center;justify-content:center;gap:12px;
+  background:linear-gradient(180deg,rgba(8,9,10,.18),rgba(8,9,10,.62));
+  color:var(--ink);font-size:14px;font-weight:500;letter-spacing:.01em;
+  border:0;cursor:pointer;transition:background .3s var(--ease),opacity .3s var(--ease);
+}
+.demo-play-ic{
+  width:54px;height:54px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;
+  background:var(--accent);color:var(--accent-ink);
+  box-shadow:0 10px 30px -12px rgba(226,182,113,.8),0 0 0 1px rgba(26,20,8,.25) inset;
+  transition:transform .3s var(--ease);
+}
+.demo-play-ic svg{width:22px;height:22px;margin-inline-start:2px}
+.demo-play:hover .demo-play-ic{transform:scale(1.06)}
+.demo-play:active .demo-play-ic{transform:scale(.97)}
+.demo-play.gone{opacity:0;pointer-events:none}
+@media(max-width:700px){ .demo-play{display:flex} }

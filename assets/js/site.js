@@ -205,7 +205,11 @@
   if (!hero || !canvas) return;
 
   var smBase = canvas.getAttribute('data-frames-sm');
-  var base = (small && smBase) ? smBase : (canvas.getAttribute('data-frames') || 'assets/frames/');
+  var avifBase = canvas.getAttribute('data-frames-avif');
+  var fv = canvas.getAttribute('data-fv');
+  var webpBase = canvas.getAttribute('data-frames') || 'assets/frames/';
+  var base = (small && smBase) ? smBase : webpBase;
+  var ext = '.webp';
   var TOTAL = parseInt((small && smBase ? canvas.getAttribute('data-total-sm') : canvas.getAttribute('data-total')) || '36', 10) || 36;
   var frames = [];
   var poster = null;
@@ -231,7 +235,7 @@
 
   function url(i) {
     var n = i + 1;
-    return base + 'f' + (n < 10 ? '00' : n < 100 ? '0' : '') + n + '.webp';
+    return base + 'f' + (n < 10 ? '00' : n < 100 ? '0' : '') + n + ext + (fv ? '?v=' + fv : '');
   }
 
   function sizeCanvas() {
@@ -381,7 +385,16 @@
   }
 
   sizeCanvas();
-  preload();
+  if (small) {
+    /* phones get one still and no sequence: the CSS paints it, nothing to preload */
+    poster = null;
+  } else {
+    /* AVIF first where the browser can decode it, WebP beside it */
+    var probe = new Image();
+    probe.onload = function () { if (avifBase) { base = avifBase; ext = '.avif'; } preload(); paint(progress()); };
+    probe.onerror = function () { preload(); paint(progress()); };
+    probe.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAAGiAhoNCAyExxHh4Xd0000wsbAAJA2IJvX65w=';
+  }
   paint(progress());
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () {
@@ -433,5 +446,30 @@
     frame();
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', ask);
+  }
+})();
+
+/* demo video: desktop loops it, phones hold the poster until a tap */
+(function () {
+  var v = document.querySelector('.demo-video');
+  var btn = document.querySelector('.demo-play');
+  if (!v) return;
+  var small = window.matchMedia('(max-width: 700px)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!small && !reduce) {
+    v.preload = 'auto';
+    var play = v.play();
+    if (play && play.catch) play.catch(function () {});
+    return;
+  }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      v.preload = 'auto';
+      v.muted = true;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+      btn.classList.add('gone');
+    });
+    v.addEventListener('playing', function () { btn.classList.add('gone'); });
   }
 })();
