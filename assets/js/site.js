@@ -203,8 +203,9 @@
 
   if (!hero || !canvas) return;
 
-  var TOTAL = 100;
-  var base = canvas.getAttribute('data-frames') || 'assets/frames/';
+  var smBase = canvas.getAttribute('data-frames-sm');
+  var base = (small && smBase) ? smBase : (canvas.getAttribute('data-frames') || 'assets/frames/');
+  var TOTAL = parseInt((small && smBase ? canvas.getAttribute('data-total-sm') : canvas.getAttribute('data-total')) || '36', 10) || 36;
   var frames = [];
   var poster = null;
   var current = -1;
@@ -246,8 +247,8 @@
     current = i;
   }
 
-  /* on phones keep every other frame: half the bytes, same motion */
-  function wanted(i) { return !small || i % 2 === 0 || i === TOTAL - 1; }
+  /* each device loads its own pre-sized set: 36 frames on desktop, 22 on phones */
+  function wanted() { return true; }
 
   function loadFrame(i, prio) {
     if (frames[i] || !wanted(i)) return;
