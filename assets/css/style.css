@@ -800,3 +800,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .demo-play:active .demo-play-ic{transform:scale(.97)}
 .demo-play.gone{opacity:0;pointer-events:none}
 @media(max-width:700px){ .demo-play{display:flex} }
+
+/* frame one, chosen by the markup: the no-JS hero and the format probe */
+.hero-frame{position:absolute;inset:0;margin:0;display:block}
+.hero-frame img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:700px){ .hero-frame{display:none} }
+
+/* the recording's poster, format picked by the browser, no script */
+.demo-media{
+  background-image:url("../media/live-map-poster.jpg");
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+}
+@supports (background-image:image-set(url("../media/live-map-poster.webp") type("image/webp"))){
+  .demo-media{background-image:image-set(url("../media/live-map-poster.webp") type("image/webp"),url("../media/live-map-poster.jpg") type("image/jpeg"))}
+}

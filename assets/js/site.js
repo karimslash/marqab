@@ -389,11 +389,12 @@
     /* phones get one still and no sequence: the CSS paints it, nothing to preload */
     poster = null;
   } else {
-    /* AVIF first where the browser can decode it, WebP beside it */
-    var probe = new Image();
-    probe.onload = function () { if (avifBase) { base = avifBase; ext = '.avif'; } preload(); paint(progress()); };
-    probe.onerror = function () { preload(); paint(progress()); };
-    probe.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAAGiAhoNCAyExxHh4Xd0000wsbAAJA2IJvX65w=';
+    /* the markup already picked AVIF or WebP for frame one: use whichever it chose */
+    var probe = document.getElementById('heroFrameProbe');
+    var chosen = probe ? (probe.currentSrc || probe.src) : '';
+    if (chosen.indexOf('/avif/') > -1) { if (avifBase) base = avifBase; ext = '.avif'; }
+    else if (chosen.indexOf('.webp') > -1) { base = webpBase; ext = '.webp'; }
+    preload();
   }
   paint(progress());
   window.addEventListener('scroll', onScroll, { passive: true });
